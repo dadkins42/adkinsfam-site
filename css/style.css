@@ -844,8 +844,10 @@ body {
 .rec-listen-now { background: #fff8e7; color: #2a1a0a; border-radius: 12px; padding: 1.3rem 1.4rem; margin: 0 0 2.2rem; max-width: 760px; }
 .rec-listen-now h2 { font-family: var(--font-heading); font-size: 1.5rem; margin-bottom: 0.3rem; }
 .rec-listen-now p { line-height: 1.55; }
-.rec-listen-now .go { display: inline-block; margin: 0.9rem 0; background: var(--accent); color: #1a1a1a; font-weight: 700; font-size: 1.1rem; text-decoration: none; border-radius: 999px; padding: 0.75rem 1.5rem; }
+.listen-row { display: flex; flex-wrap: wrap; gap: 0.9rem 1rem; align-items: flex-start; margin-top: 1rem; }
+.rec-listen-now .stream a { display: inline-block; background: #fff; border: 2px solid var(--accent); color: #2a1a0a; font-weight: 600; text-decoration: none; border-radius: 999px; padding: 0.5rem 1.1rem; margin-right: 0.4rem; }
+.rec-listen-now .stream a:hover { background: #fbe6c8; }
+.rec-listen-now .stream small { display: block; margin-top: 0.4rem; font-size: 0.88rem; }
+.rec-listen-now .go { display: inline-block; background: var(--accent); color: #1a1a1a; font-weight: 700; font-size: 1.1rem; text-decoration: none; border-radius: 999px; padding: 0.75rem 1.5rem; }
 .rec-listen-now .go:hover { background: var(--accent-hover); }
-.rec-listen-now .also { font-size: 0.95rem; }
-.rec-listen-now .also a { color: #8a4a05; }
 .ww-link em { display: inline-block; font-style: normal; font-weight: 600; margin-top: 0.8rem; background: var(--accent); color: #1a1a1a; border-radius: 999px; padding: 0.5rem 1.2rem; }
