@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Merry Christmas from Dale and Suz</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#101e30">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Merry Christmas from Dale and Suz">
+<meta property="og:description" content="Tap to play. Turn your sound up.">
+<meta property="og:image" content="https://adkinsfam.net/christmas2026/card.jpg">
+<meta property="og:url" content="https://adkinsfam.net/christmas2026/">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root { --night:#101e30; --cream:#f4ecda; --gold:#d6a05a; --rust:#a44a2c; --soft:#b9c4d2; }
+* { box-sizing:border-box; margin:0; }
+html,body { height:100%; }
+body { background:var(--night); color:var(--cream); font-family:Futura,"Century Gothic","Avenir Next",-apple-system,sans-serif; overflow-x:hidden; }
+#snow { position:fixed; inset:0; width:100%; height:100%; pointer-events:none; }
+.scene { position:absolute; inset:0; min-height:100dvh; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:28px 22px; opacity:0; visibility:hidden; transition:opacity 1.4s ease, visibility 0s 1.4s; }
+.scene.on { opacity:1; visibility:visible; transition:opacity 1.4s ease; }
+h1 { font-size:clamp(2.1rem,9vw,4rem); letter-spacing:.06em; text-transform:uppercase; line-height:1.1; }
+.from { color:var(--gold); font-size:1.15rem; margin:.5rem 0 2rem; }
+/* the record */
+#play { background:none; border:0; padding:0; cursor:pointer; color:inherit; font:inherit; border-radius:50%; }
+#play:focus-visible, a:focus-visible, .link:focus-visible { outline:3px solid var(--gold); outline-offset:6px; }
+.disc { width:min(70vw,42vh,340px); aspect-ratio:1; border-radius:50%; position:relative; box-shadow:0 14px 45px rgba(0,0,0,.55);
+  background:repeating-radial-gradient(circle,#17171a 0 2px,#232327 3px 4px); }
+.disc::before { content:""; position:absolute; inset:0; border-radius:50%; background:conic-gradient(transparent 0 8%,rgba(255,255,255,.13) 13%,transparent 19% 58%,rgba(255,255,255,.1) 63%,transparent 69%); }
+.label { position:absolute; inset:28%; border-radius:50%; background:#2f7f8c; border:3px solid #d9e6e2; display:flex; flex-direction:column; align-items:center; justify-content:space-between; line-height:1.2; }
+.label b { position:absolute; top:24%; white-space:nowrap; font-size:clamp(.72rem,2.9vw,.95rem); } .label small { position:absolute; top:60%; font-size:clamp(.55rem,2.1vw,.7rem); }
+.hole { width:9px; height:9px; border-radius:50%; background:var(--night); position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); }
+.spin .disc { animation:spin 1.8s linear infinite; }
+@keyframes spin { to { transform:rotate(360deg); } }
+.tap { margin-top:1.6rem; font-size:1.3rem; } .hint { color:var(--soft); margin-top:.4rem; font-size:1rem; }
+/* slides */
+.frame { position:relative; width:100%; flex:1; max-height:78dvh; }
+.frame figure { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px; opacity:0; transition:opacity 1.5s ease; }
+.frame figure.on { opacity:1; }
+.frame img { max-width:min(88vw,760px); max-height:calc(78dvh - 60px); border:10px solid #faf7f0; box-shadow:0 12px 40px rgba(0,0,0,.55); transform:rotate(var(--r)); }
+.frame figure.on img { animation:drift 8s ease-out forwards; }
+@keyframes drift { from { transform:rotate(var(--r)) scale(.97); } to { transform:rotate(var(--r)) scale(1); } }
+figcaption { font-size:1.1rem; color:var(--cream); min-height:1.4em; }
+.link { background:none; border:0; color:var(--soft); font:inherit; font-size:.95rem; text-decoration:underline; padding:12px; cursor:pointer; }
+/* the gift */
+#gift { justify-content:safe center; }
+#gift p { max-width:32em; font-size:1.13rem; line-height:1.6; margin:0 auto 1rem; font-family:Georgia,serif; }
+#gift p a { color:var(--gold); }
+#gift h1 { font-size:clamp(1.8rem,7.5vw,3rem); margin-bottom:1.2rem; }
+.covers { display:flex; justify-content:center; gap:8px; margin:.4rem 0 1.4rem; width:min(100%,560px); } .covers img { width:calc(20% - 7px); border-radius:4px; }
+.btns { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin:.6rem 0 .4rem; }
+.btn { background:var(--gold); color:#1b1408; text-decoration:none; padding:14px 26px; border-radius:999px; font-size:1.08rem; font-weight:600; }
+.btn.two { background:transparent; color:var(--cream); border:2px solid var(--gold); }
+@media (prefers-reduced-motion:reduce) { .spin .disc, .frame figure.on img { animation:none; } }
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<section class="scene on" id="open">
+  <h1>Merry<br>Christmas</h1>
+  <p class="from">from Dale and Suz</p>
+  <button id="play" aria-label="Play Silent Night">
+    <div class="disc"><div class="label"><b>Silent Night</b><small>Vernie Adkins<br>lap steel guitar</small></div><div class="hole"></div></div>
+  </button>
+  <p class="tap">Tap the record to play</p>
+  <p class="hint">Turn your sound up</p>
+</section>
+
+<section class="scene" id="show" aria-live="off">
+  <div class="frame" id="frame"></div>
+  <button class="link" id="skip">Skip to the gift</button>
+</section>
+
+<section class="scene" id="gift">
+  <h1>Merry Christmas 2026!</h1>
+  <p>That was Vernie Adkins playing &ldquo;Silent Night&rdquo; on his lap steel guitar.</p>
+  <p>The old family records have finally been processed! You can listen to them now on StageBook Studio, and soon on all the major streaming services. (Two volumes are up already.)</p>
+  <div class="covers"><img src="../images/recordings/vol1-cover.jpg" alt="Volume One"><img src="../images/recordings/vol2-cover.jpg" alt="Volume Two"><img src="../images/recordings/vol3-cover.jpg" alt="Volume Three"><img src="../images/recordings/vol4-cover.jpg" alt="Volume Four"><img src="../images/recordings/vol5-cover.jpg" alt="Volume Five"></div>
+  <div class="btns">
+    <a class="btn" id="listen">Listen now</a>
+    <a class="btn two" href="../recordings.html">Read the liner notes</a>
+  </div>
+  <p style="margin-top:1rem">I also put together some extensive liner notes, based on what the discs and the ledger say.</p>
+  <p>I would love some help expanding our <a href="../whos-who.html">family tree section</a>. Right now it&rsquo;s mostly just the folks who played on the records, but there is certainly room to grow.</p>
+  <p>Love, Dale</p>
+  <button class="link" id="again">Play it again</button>
+</section>
+
+<audio id="song" src="silent-night.m4a" preload="auto"></audio>
+
+<script>
+const STUDIO_URL = 'https://studio.stagebooktoolkit.com/studio/f/59tuazy2j';
+const SLIDES = [
+  ['photo1.jpg', 'Vernie', -2],
+  ['photo2.jpg', 'Willis, Dale and Vernie', 1.5],
+  ['photo3.jpg', 'March 1936', -1.5],
+  ['photo4.jpg', 'Audrey and Willis, July 4, 1940', 2],
+  ['photo5.jpg', 'Lebanon, summer 1942', -1.5],
+  ['photo6.jpg', 'Vernie', 2],
+  ['photo7.jpg', 'The Kalapooia Kids', -1.5],
+  ['photo8.jpg', "New Year's 1953", 1.5]
+];
+const $ = id => document.getElementById(id), song = $('song'), frame = $('frame');
+SLIDES.forEach(([src, cap, r]) => {
+  const f = document.createElement('figure');
+  f.innerHTML = `<img src="${src}" alt="${cap || 'Adkins family photo'}" style="--r:${r}deg"><figcaption>${cap}</figcaption>`;
+  frame.append(f);
+});
+const figs = [...frame.children];
+function scene(id) { document.querySelectorAll('.scene').forEach(s => s.classList.toggle('on', s.id === id)); scrollTo(0, 0); }
+function slide(i) { figs.forEach((f, n) => f.classList.toggle('on', n === i)); }
+let lead;                                  // record spins a moment before the photos start
+function start() {
+  song.currentTime = 0;
+  const p = song.play(); if (p) p.catch(() => scene('gift'));
+  $('open').classList.add('spin'); slide(-1);
+  clearTimeout(lead); lead = setTimeout(() => { if ($('open').classList.contains('on')) scene('show'); }, 2600);
+}
+song.addEventListener('timeupdate', () => {  // photos follow the music, so a pause stays in step
+  const d = song.duration || 42.5, t = song.currentTime - 2.6;
+  if (t >= 0) slide(Math.min(SLIDES.length - 1, Math.floor(t / ((d - 2.6) / SLIDES.length))));
+});
+song.addEventListener('ended', () => { if ($('show').classList.contains('on')) scene('gift'); $('open').classList.remove('spin'); });
+$('play').onclick = start;
+$('skip').onclick = () => scene('gift');   // the music keeps playing
+$('again').onclick = () => { scene('open'); start(); };
+if (STUDIO_URL) $('listen').href = STUDIO_URL; else { $('listen').textContent = 'Listen now (link to come)'; $('listen').style.opacity = .55; }
+
+// gentle snow
+(function () {
+  const c = $('snow'), x = c.getContext('2d'), still = matchMedia('(prefers-reduced-motion:reduce)').matches; let W, H, fl;
+  function size() { W = c.width = innerWidth; H = c.height = innerHeight; fl = Array.from({length: Math.min(90, W / 9)}, () => ({x: Math.random() * W, y: Math.random() * H, r: .8 + Math.random() * 1.9, v: .25 + Math.random() * .55, p: Math.random() * 6})); }
+  function draw() { x.clearRect(0, 0, W, H); x.fillStyle = 'rgba(225,234,245,.6)'; for (const f of fl) { x.beginPath(); x.arc(f.x + Math.sin(f.p) * 12, f.y, f.r, 0, 7); x.fill(); f.y += f.v; f.p += .008; if (f.y > H + 4) f.y = -4; } if (!still) requestAnimationFrame(draw); }
+  let w0; addEventListener('resize', () => { if (innerWidth !== w0) { w0 = innerWidth; size(); if (still) draw(); } }); w0 = innerWidth; size(); draw();
+})();
+</script>
+</body>
+</html>
